@@ -8,7 +8,7 @@ DeckForge 输入 `topic / brief / audience`，输出一套 **27 页、16:9、叙
 
 ```bash
 npm install
-node src/cli.js --input examples/python.json --output python.pptx --mode balanced
+node src/cli.js --input examples/python.json --output python.pptx --mode balanced --planner auto
 ```
 
 也可直接从 stdin 输入，满足“单条命令吃 JSON 吐 PPTX”：
@@ -17,7 +17,14 @@ node src/cli.js --input examples/python.json --output python.pptx --mode balance
 echo '{"topic":"Python 入门 30 分钟","brief":"帮零基础的人理解变量、循环、函数、列表和字典","audience":"编程零基础"}' | node src/cli.js --output out.pptx --mode beauty
 ```
 
-模式：`beauty`（美观优先）或 `balanced`（速度/成本/美观平衡）。当前版本两者都使用本地渲染；接口和指标分开保留，便于后续给 beauty 模式接图片模型。
+模式：`beauty`（主题化封面、装饰图形、更大的标题层级）或 `balanced`（更克制、更快、更小的文件）。`--planner auto` 在存在 `OPENAI_API_KEY` 时用一次 LLM 调用规划整套叙事，否则自动回退到本地规划器。也可显式选择 `local` 或 `llm`。
+
+```bash
+export OPENAI_API_KEY='...'
+export DECKFORGE_MODEL='gpt-4.1-mini'       # 可选
+export OPENAI_BASE_URL='https://api.openai.com/v1' # 可选，兼容端点
+node src/cli.js --input examples/coffee.json --output coffee.pptx --mode beauty --planner llm
+```
 
 ## 输入约束
 
@@ -55,4 +62,4 @@ DESIGN.md    架构、设计决策、成本时延、AI 协作复盘
 
 ## API key
 
-默认引擎无需 API key。系统将受控内容规划与渲染分离，未来可在 `planner.js` 前增加任意 LLM 适配器；必须返回同一页级 schema，渲染层不接收自由文本或任意代码。
+默认引擎无需 API key。LLM 规划器采用单次结构化调用生成整套内容，再经过严格 schema 校验；渲染层不接收自由代码。这样既控制 token 成本，也避免逐页调用造成的叙事漂移。

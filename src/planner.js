@@ -2,8 +2,7 @@
 
 const { getContent } = require('./content');
 
-function plan(input) {
-  const c = getContent(input);
+function planWithContent(input, c) {
   const slides = [];
   const add = (kind, title, data = {}) => slides.push({ kind, title, ...data });
   add('cover', input.topic, { subtitle: c.promise });
@@ -33,4 +32,5 @@ function plan(input) {
   if (slides.length !== 27) throw new Error(`Internal plan must be 27 slides, got ${slides.length}`);
   return { input, content: c, slides };
 }
-module.exports = { plan };
+function plan(input) { return planWithContent(input, getContent(input)); }
+module.exports = { plan, planWithContent };

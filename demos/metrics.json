@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-21T02:13:55.262Z",
+  "generated_at": "2026-07-21T02:37:23.979Z",
   "environment": "Node v24.0.2 / darwin arm64",
   "rows": [
     {
@@ -8,31 +8,31 @@
       "slides": 27,
       "seconds": 0.028,
       "llm_cost_usd": 0,
-      "bytes": 398051
+      "bytes": 396581
     },
     {
       "mode": "beauty",
       "topic": "2025 我的年度复盘",
       "slides": 27,
-      "seconds": 0.015,
+      "seconds": 0.016,
       "llm_cost_usd": 0,
-      "bytes": 397960
+      "bytes": 396490
     },
     {
       "mode": "beauty",
       "topic": "如何挑选一款适合自己的咖啡豆",
       "slides": 27,
-      "seconds": 0.013,
+      "seconds": 0.011,
       "llm_cost_usd": 0,
-      "bytes": 398194
+      "bytes": 396725
     },
     {
       "mode": "beauty",
       "topic": "给老板讲清楚为什么我们应该用 Rust 重写订单系统",
       "slides": 27,
-      "seconds": 0.012,
+      "seconds": 0.011,
       "llm_cost_usd": 0,
-      "bytes": 398187
+      "bytes": 396716
     },
     {
       "mode": "beauty",
@@ -40,7 +40,7 @@
       "slides": 27,
       "seconds": 0.011,
       "llm_cost_usd": 0,
-      "bytes": 398169
+      "bytes": 396700
     },
     {
       "mode": "balanced",
@@ -48,7 +48,7 @@
       "slides": 27,
       "seconds": 0.01,
       "llm_cost_usd": 0,
-      "bytes": 376952
+      "bytes": 372423
     },
     {
       "mode": "balanced",
@@ -56,7 +56,7 @@
       "slides": 27,
       "seconds": 0.01,
       "llm_cost_usd": 0,
-      "bytes": 376861
+      "bytes": 372332
     },
     {
       "mode": "balanced",
@@ -64,23 +64,23 @@
       "slides": 27,
       "seconds": 0.009,
       "llm_cost_usd": 0,
-      "bytes": 377095
+      "bytes": 372566
     },
     {
       "mode": "balanced",
       "topic": "给老板讲清楚为什么我们应该用 Rust 重写订单系统",
       "slides": 27,
-      "seconds": 0.011,
+      "seconds": 0.01,
       "llm_cost_usd": 0,
-      "bytes": 377088
+      "bytes": 372559
     },
     {
       "mode": "balanced",
       "topic": "周末两天玩遍京都",
       "slides": 27,
-      "seconds": 0.009,
+      "seconds": 0.008,
       "llm_cost_usd": 0,
-      "bytes": 377070
+      "bytes": 372541
     }
   ]
 }

@@ -1,4 +1,5 @@
 'use strict';
 const assert=require('assert'); const fs=require('fs'); const os=require('os'); const path=require('path'); const {execFileSync}=require('child_process'); const {plan}=require('../src/planner');
 const good={topic:'测试主题',brief:'这是简介',audience:'测试受众'}; assert.equal(plan(good).slides.length,27); assert.equal(plan(good).slides[0].kind,'cover'); assert.equal(plan(good).slides.at(-1).kind,'closing');
+const hidden={topic:'家庭如何开始垃圾分类',brief:'解释分类原则、常见错误和一周实践计划',audience:'有孩子的家庭'}; const hp=plan(hidden); assert.equal(hp.slides.length,27); assert(hp.content.concepts.some(x=>x[0].includes('分类原则'))); assert.notDeepEqual(hp.content.concepts,plan(good).content.concepts);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'deckforge-')); const input=path.join(tmp,'in.json'),out=path.join(tmp,'out.pptx');fs.writeFileSync(input,JSON.stringify(good));execFileSync(process.execPath,[path.join(__dirname,'..','src','cli.js'),'--input',input,'--output',out],{stdio:'pipe'});assert(fs.statSync(out).size>20000);const sig=fs.readFileSync(out).subarray(0,2).toString();assert.equal(sig,'PK');console.log('OK: planner + CLI + valid OOXML container');
