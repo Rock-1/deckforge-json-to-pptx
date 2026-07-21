@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('fs'); const path=require('path'); const {plan}=require('./planner'); const {render}=require('./render');
+function usage(){ console.error('Usage: deckforge --input brief.json --output deck.pptx [--mode beauty|balanced]\n   or: echo JSON | deckforge --output deck.pptx'); }
+function args(argv){const o={mode:'balanced'}; for(let i=2;i<argv.length;i++){if(argv[i]==='--input')o.input=argv[++i];else if(argv[i]==='--output')o.output=argv[++i];else if(argv[i]==='--mode')o.mode=argv[++i];else if(argv[i]==='--help')o.help=true;else throw new Error(`Unknown option: ${argv[i]}`);} return o;}
+async function main(){const a=args(process.argv); if(a.help){usage();return;} if(!a.output)throw new Error('--output is required'); if(!['beauty','balanced'].includes(a.mode))throw new Error('--mode must be beauty or balanced'); const raw=a.input?fs.readFileSync(a.input,'utf8'):fs.readFileSync(0,'utf8'); const input=JSON.parse(raw); for(const k of ['topic','brief','audience'])if(typeof input[k]!=='string'||!input[k].trim())throw new Error(`${k} must be a non-empty string`); if(input.brief.length>500)throw new Error('brief must be ≤500 characters'); fs.mkdirSync(path.dirname(path.resolve(a.output)),{recursive:true}); const started=Date.now(); const result=await render(plan(input),path.resolve(a.output),a.mode); console.log(JSON.stringify({...result,elapsed_seconds:+((Date.now()-started)/1000).toFixed(3),estimated_llm_cost_usd:0},null,2));}
+main().catch(e=>{console.error(`deckforge: ${e.message}`);process.exit(1);});

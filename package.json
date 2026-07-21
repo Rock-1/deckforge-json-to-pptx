@@ -1,0 +1,15 @@
+{
+  "name": "deckforge-json-to-pptx",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Narrative-first JSON to 27-slide PPTX generator",
+  "bin": { "deckforge": "src/cli.js" },
+  "scripts": {
+    "generate": "node src/cli.js",
+    "demo": "node scripts/generate-demos.js",
+    "test": "node scripts/test.js"
+  },
+  "dependencies": { "pptxgenjs": "^4.0.1" },
+  "engines": { "node": ">=18" }
+}

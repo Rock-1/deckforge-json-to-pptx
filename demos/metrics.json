@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-07-21T02:13:55.262Z",
+  "environment": "Node v24.0.2 / darwin arm64",
+  "rows": [
+    {
+      "mode": "beauty",
+      "topic": "Python 入门 30 分钟",
+      "slides": 27,
+      "seconds": 0.028,
+      "llm_cost_usd": 0,
+      "bytes": 398051
+    },
+    {
+      "mode": "beauty",
+      "topic": "2025 我的年度复盘",
+      "slides": 27,
+      "seconds": 0.015,
+      "llm_cost_usd": 0,
+      "bytes": 397960
+    },
+    {
+      "mode": "beauty",
+      "topic": "如何挑选一款适合自己的咖啡豆",
+      "slides": 27,
+      "seconds": 0.013,
+      "llm_cost_usd": 0,
+      "bytes": 398194
+    },
+    {
+      "mode": "beauty",
+      "topic": "给老板讲清楚为什么我们应该用 Rust 重写订单系统",
+      "slides": 27,
+      "seconds": 0.012,
+      "llm_cost_usd": 0,
+      "bytes": 398187
+    },
+    {
+      "mode": "beauty",
+      "topic": "周末两天玩遍京都",
+      "slides": 27,
+      "seconds": 0.011,
+      "llm_cost_usd": 0,
+      "bytes": 398169
+    },
+    {
+      "mode": "balanced",
+      "topic": "Python 入门 30 分钟",
+      "slides": 27,
+      "seconds": 0.01,
+      "llm_cost_usd": 0,
+      "bytes": 376952
+    },
+    {
+      "mode": "balanced",
+      "topic": "2025 我的年度复盘",
+      "slides": 27,
+      "seconds": 0.01,
+      "llm_cost_usd": 0,
+      "bytes": 376861
+    },
+    {
+      "mode": "balanced",
+      "topic": "如何挑选一款适合自己的咖啡豆",
+      "slides": 27,
+      "seconds": 0.009,
+      "llm_cost_usd": 0,
+      "bytes": 377095
+    },
+    {
+      "mode": "balanced",
+      "topic": "给老板讲清楚为什么我们应该用 Rust 重写订单系统",
+      "slides": 27,
+      "seconds": 0.011,
+      "llm_cost_usd": 0,
+      "bytes": 377088
+    },
+    {
+      "mode": "balanced",
+      "topic": "周末两天玩遍京都",
+      "slides": 27,
+      "seconds": 0.009,
+      "llm_cost_usd": 0,
+      "bytes": 377070
+    }
+  ]
+}

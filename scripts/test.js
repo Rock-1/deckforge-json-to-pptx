@@ -1,0 +1,4 @@
+'use strict';
+const assert=require('assert'); const fs=require('fs'); const os=require('os'); const path=require('path'); const {execFileSync}=require('child_process'); const {plan}=require('../src/planner');
+const good={topic:'测试主题',brief:'这是简介',audience:'测试受众'}; assert.equal(plan(good).slides.length,27); assert.equal(plan(good).slides[0].kind,'cover'); assert.equal(plan(good).slides.at(-1).kind,'closing');
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'deckforge-')); const input=path.join(tmp,'in.json'),out=path.join(tmp,'out.pptx');fs.writeFileSync(input,JSON.stringify(good));execFileSync(process.execPath,[path.join(__dirname,'..','src','cli.js'),'--input',input,'--output',out],{stdio:'pipe'});assert(fs.statSync(out).size>20000);const sig=fs.readFileSync(out).subarray(0,2).toString();assert.equal(sig,'PK');console.log('OK: planner + CLI + valid OOXML container');
